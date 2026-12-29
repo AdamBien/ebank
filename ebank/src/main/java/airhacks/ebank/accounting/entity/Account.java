@@ -47,7 +47,11 @@ public class Account {
     @JsonbTransient
     @Schema(hidden = true)
     public boolean isBalancePositive() {
-        return this.balance.intValue() > 0;
+        return this.balance.signum() > 0;
+    }
+
+    public boolean isBalanceBelow(BigDecimal limit) {
+        return this.balance.compareTo(limit) < 0;
     }
 
     public int balance() {
